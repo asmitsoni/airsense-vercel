@@ -1,0 +1,34 @@
+AirSense Pro — Vercel deployment package
+========================================
+
+This package preserves the original AirSense app and adds Vercel serverless
+entry points. The original app.py and static/index.html remain in place.
+
+DEPLOY
+1. Import the GitHub repository that contains this package, or upload these
+   files to a NEW GitHub repository (recommended: keep the Railway repository
+   unchanged until the Vercel deployment is verified).
+2. In Vercel, select the repository and keep Root Directory as ./.
+3. Select the Python preset if Vercel asks for a framework/runtime.
+4. Leave Build Command and Output Directory at their defaults.
+5. Deploy.
+
+ENDPOINTS
+- /                 AirSense dashboard
+- /api/air          AQI, pollutants and 15-day history
+- /api/weather      Current weather and forecast
+- /api/search       Location search
+- /api/reverse      Reverse geocoding
+- /api/health       Deployment health check
+
+NOTES
+- This is a serverless adaptation: app.py is imported for its existing API
+  logic; it does NOT start its own long-running HTTP server on Vercel.
+- Vercel Functions are request-driven and may cold-start after inactivity.
+- AQI, weather and geocoding still depend on their upstream public APIs and
+  internet availability. Data are model estimates, not station observations.
+- In-memory caches are best-effort and may reset between function instances.
+- The original Railway files and local Windows launcher are retained.
+
+If Vercel reports a build/runtime error, check the deployment build and
+function logs before changing project settings.
